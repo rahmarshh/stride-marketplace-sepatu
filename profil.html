@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Saya - Stride</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-stride sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand font-display fw-bold fs-4 d-flex align-items-center gap-2 text-dark" href="index.html">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-3 text-white" style="width: 36px; height: 36px; background-color: #0b132b;">
+          <i class="bi bi-lightning-charge-fill fs-6 text-warning"></i>
+        </span>
+        STRIDE
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#orderNavbar" aria-label="Buka navigasi" aria-controls="orderNavbar" aria-expanded="false"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="orderNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#brands">Merek</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#pilihan">Koleksi</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#katalog">Katalog</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="pesanan.html">Pesanan</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+        <a href="keranjang.html" class="btn btn-light border rounded-pill px-3 py-1 text-dark">
+          <i class="bi bi-bag"></i> <span class="badge rounded-pill text-bg-dark ms-1" id="cartBadge">0</span>
+        </a>
+        <div id="authNavbarArea"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-5" style="max-width:640px"><a href="index.html" class="text-decoration-none small">← Kembali ke Beranda</a><h1 class="mt-3">Profil Saya</h1><p class="text-muted">Kelola informasi akun demo STRIDE.</p><form id="profileForm" class="card p-4 gap-3"><div><label for="profileName" class="form-label">Nama lengkap</label><input id="profileName" class="form-control" required></div><div><label for="profilePhone" class="form-label">Nomor telepon</label><input id="profilePhone" type="tel" class="form-control" required></div><div><label for="profileAddress" class="form-label">Alamat pengiriman</label><textarea id="profileAddress" class="form-control" rows="3" required placeholder="Masukkan alamat lengkap, kecamatan, kota, dan kode pos"></textarea></div><button class="btn btn-stride">Simpan Profil</button></form></main>
+
+  <!-- Footer -->
+  <footer class="text-secondary py-3 mt-auto" style="background-color: #0b132b;">
+    <div class="container">
+      <div class="developer-credit">
+        <h2>Tim Pengembang</h2>
+        <ul class="developer-list">
+          <li>Haifa Auliatul Pynkan</li>
+          <li>Rahma Dika Yhustira</li>
+          <li>Syahwa Rahma Andini</li>
+          <li>Jhon Paulus Damanik</li>
+        </ul>
+      </div>
+      <div class="footer-copyright">&copy; 2026 Stride Footwear. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

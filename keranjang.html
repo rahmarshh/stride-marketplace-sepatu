@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang Belanja - Stride</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-stride sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand font-display fw-bold fs-4 d-flex align-items-center gap-2 text-dark" href="index.html">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-3 text-white" style="width: 36px; height: 36px; background-color: #0b132b;">
+          <i class="bi bi-lightning-charge-fill fs-6 text-warning"></i>
+        </span>
+        STRIDE
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <a href="pesanan.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-semibold">Pesanan</a>
+        <a href="index.html#katalog" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-semibold">
+          <i class="bi bi-arrow-left me-1"></i> Lanjut Belanja
+        </a>
+        <div id="authNavbarArea"></div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-5 flex-grow-1">
+    <div class="row g-4">
+      <!-- Daftar Item Keranjang -->
+      <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+          <h3 class="fw-bold mb-0">Keranjang Belanja</h3>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="selectAllCheckbox">
+            <label class="form-check-label small fw-semibold" for="selectAllCheckbox">Pilih Semua</label>
+          </div>
+        </div>
+        <div id="cartItemsContainer" class="d-grid gap-3"></div>
+      </div>
+
+      <!-- Ringkasan & Kode Promo -->
+      <div class="col-lg-4">
+        <div class="card border rounded-4 shadow-sm p-4 bg-white">
+          <h5 class="fw-bold mb-3">Ringkasan Pesanan</h5>
+
+          <div class="mb-3">
+            <label for="recipientName" class="form-label small fw-semibold">Nama Penerima</label>
+            <input type="text" id="recipientName" class="form-control form-control-sm rounded-3" placeholder="Nama lengkap penerima">
+          </div>
+
+          <div class="checkout-section">
+            <h6><i class="bi bi-truck me-2"></i>Metode penerimaan</h6>
+            <div class="form-check"><input class="form-check-input" type="radio" name="deliveryMethod" id="deliveryShip" value="Diantar" checked><label class="form-check-label" for="deliveryShip">Diantar ke alamat</label></div>
+            <div class="form-check mt-2"><input class="form-check-input" type="radio" name="deliveryMethod" id="deliveryPickup" value="Ambil di toko"><label class="form-check-label" for="deliveryPickup">Ambil langsung di toko</label></div>
+            <div id="shippingFields" class="mt-3">
+              <div class="form-check mb-2"><input class="form-check-input" type="radio" name="addressChoice" id="useProfileAddress" value="profile" checked><label class="form-check-label" for="useProfileAddress">Gunakan alamat profil</label></div>
+              <div id="profileAddressPreview" class="small text-muted border rounded-3 p-2 mb-2">Alamat profil akan ditampilkan di sini.</div>
+              <div class="form-check mb-2"><input class="form-check-input" type="radio" name="addressChoice" id="useOtherAddress" value="other"><label class="form-check-label" for="useOtherAddress">Kirim ke alamat lain</label></div>
+              <div id="otherAddressFields" class="d-none">
+                <input id="otherRecipient" class="form-control form-control-sm mb-2" placeholder="Nama penerima alternatif">
+                <input id="otherPhone" class="form-control form-control-sm mb-2" placeholder="Nomor telepon penerima alternatif" type="tel">
+                <textarea id="otherAddress" class="form-control form-control-sm" rows="2" placeholder="Alamat lengkap tujuan"></textarea>
+              </div>
+              <label for="courierSelect" class="form-label small fw-semibold mt-3">Jasa pengiriman</label>
+              <select id="courierSelect" class="form-select form-select-sm"><option value="Stride Express">Stride Express</option><option value="JNE">JNE</option><option value="J&T Express">J&T Express</option><option value="SiCepat">SiCepat</option><option value="AnterAja">AnterAja</option></select>
+            </div>
+          </div>
+          <div class="checkout-section">
+            <h6><i class="bi bi-wallet2 me-2"></i>Metode pembayaran (simulasi)</h6>
+            <select id="paymentMethod" class="form-select form-select-sm" required>
+              <option value="">Pilih metode pembayaran</option><option>Transfer Bank BCA</option><option>Transfer Bank BRI</option><option>Transfer Bank Mandiri</option><option>QRIS</option><option>COD (Bayar di Tempat)</option><option>E-Wallet</option>
+            </select>
+            <div class="form-text">Pilihan pembayaran hanya dicatat untuk simulasi tugas. Tidak ada proses pembayaran sungguhan.</div>
+          </div>
+
+          <div class="mb-3 mt-3">
+            <label for="promoCodeInput" class="form-label small fw-semibold">Kode Promo</label>
+            <div class="input-group input-group-sm">
+              <input type="text" id="promoCodeInput" class="form-control rounded-start-3 text-uppercase" placeholder="Contoh: STRIDE20">
+              <button type="button" id="applyPromoBtn" class="btn btn-dark rounded-end-3 px-3">Pakai</button>
+            </div>
+            <div class="form-text small" id="promoStatusText">Gunakan kode <strong>STRIDE20</strong> untuk diskon 20%.</div>
+          </div>
+
+          <hr>
+
+          <div class="d-flex justify-content-between small mb-2">
+            <span class="text-muted">Subtotal (<span id="selectedCount">0</span> pasang)</span>
+            <span class="fw-semibold" id="selectedSubtotalPrice">Rp0</span>
+          </div>
+          <div class="d-flex justify-content-between small mb-2 text-success">
+            <span>Diskon Promo</span>
+            <span id="selectedDiscountPrice">-Rp0</span>
+          </div>
+          <div class="d-flex justify-content-between fw-bold fs-5 mt-3 pt-2 border-top">
+            <span>Total</span>
+            <span id="selectedTotalPrice">Rp0</span>
+          </div>
+
+          <button type="button" id="btnCheckout" class="btn btn-stride w-100 rounded-pill py-2 mt-4">
+            Checkout Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Checkout Berhasil -->
+  <div class="modal fade" id="checkoutSuccessModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow">
+        <div class="modal-header">
+          <h6 class="modal-title fw-bold">Pesanan Berhasil Dibuat</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4 text-center">
+          <div class="mb-3">
+            <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success-subtle text-success" style="width: 64px; height: 64px;">
+              <i class="bi bi-check-lg fs-2"></i>
+            </span>
+          </div>
+          <h5 class="fw-bold mb-1">Terima Kasih Telah Berbelanja!</h5>
+          <p class="small text-muted mb-3">
+            Pesanan Anda tercatat di halaman <strong>Pesanan</strong>.
+          </p>
+          <div class="bg-light border rounded-3 p-3 mb-3 small text-start" id="checkoutReceiptList"></div>
+          <div class="d-flex gap-2">
+            <a href="pesanan.html" class="btn btn-stride rounded-pill w-100">Lihat Pesanan</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast align-items-center text-bg-dark border-0 rounded-3" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body small" id="toastMessage"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="text-secondary py-3 mt-auto" style="background-color: #0b132b;">
+    <div class="container">
+      <div class="developer-credit">
+        <h2>Tim Pengembang</h2>
+        <ul class="developer-list">
+          <li>Haifa Auliatul Pynkan</li>
+          <li>Rahma Dika Yhustira</li>
+          <li>Syahwa Rahma Andini</li>
+          <li>Jhon Paulus Damanik</li>
+        </ul>
+      </div>
+      <div class="footer-copyright">&copy; 2026 Stride Footwear. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

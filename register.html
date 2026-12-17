@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar - Stride Footwear</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page-bg auth-register">
+  <main class="auth-shell">
+    <aside class="auth-story">
+      <a href="index.html" class="auth-brand"><span><i class="bi bi-lightning-charge-fill"></i></span> STRIDE<span class="auth-brand-dot">.</span></a>
+      <div class="auth-story-content">
+        <span class="auth-eyebrow">STRIDE FOOTWEAR / EVERYDAY ESSENTIALS</span>
+        <h2>Gaya baru.<br><em>Langkah baru.</em></h2>
+        <p>Temukan koleksi sepatu pilihan untuk kenyamanan, karakter, dan gaya di setiap perjalanan.</p>
+        <div class="auth-photo">
+          <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1000&q=85" alt="Koleksi sneakers untuk gaya sehari-hari">
+          <span>01 / THE EVERYDAY EDIT</span>
+        </div>
+      </div>
+      <small class="auth-copyright">© 2026 STRIDE Footwear</small>
+    </aside>
+    <section class="auth-panel">
+      <div class="auth-form-wrap">
+        <a href="index.html" class="auth-back"><i class="bi bi-arrow-left"></i> Kembali ke Beranda</a>
+        <div class="auth-tabs" aria-label="Akses akun">
+          <a href="login.html?next=keranjang.html" >Masuk</a>
+          <a href="register.html" aria-current="page">Daftar</a>
+        </div>
+        <span class="auth-eyebrow">AKUN STRIDE</span>
+        <h1>Mulai langkah barumu.</h1>
+        <p class="auth-intro">Buat akun STRIDE dan temukan sepatu yang sesuai dengan setiap langkahmu.</p>
+      <form id="registerPageForm">
+        <div class="mb-3">
+          <label for="regName" class="form-label small fw-semibold">Nama Lengkap</label>
+          <div class="input-group auth-input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input type="text" id="regName" class="form-control" placeholder="Masukkan nama lengkap" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="regEmail" class="form-label small fw-semibold">Email</label>
+          <div class="input-group auth-input-group">
+            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+            <input type="email" autocomplete="email" id="regEmail" class="form-control" placeholder="nama@email.com" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="regPhone" class="form-label small fw-semibold">Nomor Telepon</label>
+          <div class="input-group auth-input-group">
+            <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+            <input type="tel" id="regPhone" class="form-control" placeholder="08xxxxxxxxxx" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="regPassword" class="form-label small fw-semibold">Password</label>
+          <div class="input-group auth-input-group">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            <input type="password" autocomplete="new-password" id="regPassword" class="form-control" minlength="6" placeholder="Minimal 6 karakter" required>
+            <button class="btn btn-outline-secondary border-start-0" type="button" aria-label="Tampilkan atau sembunyikan password" onclick="togglePassField('regPassword', this)" style="border-color: #e2e8f0;">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="regConfirmPassword" class="form-label small fw-semibold">Konfirmasi Password</label>
+          <div class="input-group auth-input-group">
+            <span class="input-group-text"><i class="bi bi-shield-check"></i></span>
+            <input type="password" autocomplete="new-password" id="regConfirmPassword" class="form-control" minlength="6" placeholder="Ulangi password" required>
+            <button class="btn btn-outline-secondary border-start-0" type="button" aria-label="Tampilkan atau sembunyikan password" onclick="togglePassField('regConfirmPassword', this)"><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-stride w-100 auth-submit py-3 fw-semibold mb-3">
+          Daftar Sekarang <i class="bi bi-arrow-right ms-2"></i>
+        </button>
+
+        <p class="text-center small text-muted mb-0">
+          Sudah punya akun? <a href="login.html?next=keranjang.html" class="auth-link fw-semibold text-decoration-none">Masuk di sini</a>
+        </p>
+      </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notifikasi -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast align-items-center text-bg-dark border-0 rounded-3" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body small" id="toastMessage"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

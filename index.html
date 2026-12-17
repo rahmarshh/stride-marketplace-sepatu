@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stride - Marketplace Sepatu Multi-Brand</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Promo Bar -->
+  <div class="promo-bar py-2 text-center">
+    <div class="container d-flex flex-wrap justify-content-center align-items-center gap-2">
+      <span><i class="bi bi-lightning-charge-fill text-warning me-1"></i> Promo Spesial: Gunakan kode <span class="promo-code-chip">STRIDE20</span> untuk diskon 20%</span>
+      <span class="text-white-50 d-none d-md-inline">|</span>
+      <span class="d-none d-md-inline text-white-50">Reseller Resmi Sepatu Original • Pengiriman Seluruh Indonesia</span>
+    </div>
+  </div>
+
+  <!-- Navbar Utama -->
+  <nav class="navbar navbar-expand-lg navbar-stride sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand font-display fw-bold fs-4 d-flex align-items-center gap-2 text-dark" href="index.html">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-3 text-white" style="width: 36px; height: 36px; background-color: #0b132b;">
+          <i class="bi bi-lightning-charge-fill fs-6 text-warning"></i>
+        </span>
+        STRIDE
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">Beranda</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#brands">Merek</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#pilihan">Koleksi</a></li><li class="nav-item"><a class="nav-link" href="#katalog">Katalog</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pesanan.html" onclick="return guardLoginLink(event, 'pesanan.html')">Pesanan</a>
+          </li>
+        </ul>
+
+        <!-- Search + Cart (Wajib Login) + Masuk / @user Dropdown -->
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <form class="d-flex" role="search" onsubmit="return false;">
+            <div class="input-group input-group-sm">
+              <input type="text" id="searchInput" class="form-control bg-light border-end-0 rounded-start-pill ps-3" placeholder="Cari sepatu..." style="min-width: 190px;">
+              <span class="input-group-text bg-light border-start-0 rounded-end-pill pe-3 text-muted">
+                <i class="bi bi-search"></i>
+              </span>
+            </div>
+          </form>
+
+          <a href="keranjang.html" onclick="return guardLoginLink(event, 'keranjang.html')" class="btn btn-light border rounded-pill px-3 py-1 position-relative text-dark" title="Keranjang Belanja">
+            <i class="bi bi-bag"></i>
+            <span class="badge rounded-pill text-bg-dark ms-1" id="cartBadge">0</span>
+          </a>
+
+          <!-- Dinamis: Tombol "Masuk" saat logout, atau "@username ▾" saat login -->
+          <div id="authNavbarArea">
+            <a href="login.html" class="btn btn-stride btn-sm rounded-pill px-4 py-2">
+              Masuk
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section (Desain Berbeda: Dark Editorial Card + Carousel Otomatis 3 Slide setiap 4 Detik) -->
+  <section class="hero-section py-4 py-md-5">
+    <div class="container">
+      <div class="hero-editorial-wrapper p-4 p-lg-5">
+        <div class="row align-items-center g-4 g-lg-5">
+          <!-- Kolom Kiri -->
+          <div class="col-lg-6">
+            <span class="badge hero-pill-lime rounded-pill px-3 py-2 mb-3">
+              <i class="bi bi-patch-check-fill me-1"></i> STRIDE / FOOTWEAR COLLECTION
+            </span>
+            <h1 class="display-5 fw-bold mb-3" style="line-height: 1.15;">
+              Langkah baru,
+              <span class="hero-accent">gaya tanpa batas.</span>
+            </h1>
+            <p class="text-white-50 fs-6 mb-4" style="line-height: 1.7;">
+              Temukan sepatu original dari 9 merek ternama untuk setiap aktivitas dan gaya hidup Anda.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <a href="#katalog" class="btn btn-stride-lime rounded-pill px-4 py-2">
+                Jelajahi Katalog <i class="bi bi-arrow-down-right ms-1"></i>
+              </a>
+              <a href="register.html" id="heroRegisterBtn" class="btn btn-outline-light rounded-pill px-4 py-2 fw-semibold">
+                Daftar Akun
+              </a>
+            </div>
+
+            <!-- 3 Statistik Utama -->
+            <div class="row g-3 pt-3 border-top border-secondary border-opacity-50">
+              <div class="col-4">
+                <div class="font-display fw-bold fs-4 text-white">9 Brand</div>
+                <div class="small text-white-50">Merek pilihan</div>
+              </div>
+              <div class="col-4">
+                <div class="font-display fw-bold fs-4 text-white">12 Kategori</div>
+                <div class="small text-white-50">Kategori Sepatu</div>
+              </div>
+              <div class="col-4">
+                <div class="font-display fw-bold fs-4 text-white">Pria & Wanita</div>
+                <div class="small text-white-50">Juga untuk anak</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Carousel 3 Slide Otomatis 4 Detik (data-bs-interval="4000") -->
+          <div class="col-lg-6">
+            <div class="hero-carousel-box">
+              <div id="heroAutoCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000" data-bs-pause="false">
+                <div class="carousel-indicators mb-2">
+                  <button type="button" data-bs-target="#heroAutoCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                  <button type="button" data-bs-target="#heroAutoCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                  <button type="button" data-bs-target="#heroAutoCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+
+                <div class="carousel-inner">
+                  <!-- Slide 1 -->
+                  <div class="carousel-item active" data-bs-interval="4000">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1000&q=85" class="d-block w-100" alt="Nike Air Force 1">
+                    <div class="hero-slide-caption d-flex justify-content-between align-items-center">
+                      <div>
+                        <span class="badge text-bg-light text-dark small mb-1">01 / Street Classics</span>
+                        <div class="fw-bold small">Nike Air Force 1 '07 Triple White</div>
+                      </div>
+                      <a href="#katalog" class="btn btn-stride-lime btn-sm rounded-pill px-3">Lihat</a>
+                    </div>
+                  </div>
+
+                  <!-- Slide 2 -->
+                  <div class="carousel-item" data-bs-interval="4000">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=85" class="d-block w-100" alt="Adidas Ultraboost">
+                    <div class="hero-slide-caption d-flex justify-content-between align-items-center">
+                      <div>
+                        <span class="badge text-bg-light text-dark small mb-1">02 / Performance Run</span>
+                        <div class="fw-bold small">Adidas Ultraboost Light Running</div>
+                      </div>
+                      <a href="#katalog" class="btn btn-stride-lime btn-sm rounded-pill px-3">Lihat</a>
+                    </div>
+                  </div>
+
+                  <!-- Slide 3 -->
+                  <div class="carousel-item" data-bs-interval="4000">
+                    <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=1000&q=85" class="d-block w-100" alt="New Balance 530">
+                    <div class="hero-slide-caption d-flex justify-content-between align-items-center">
+                      <div>
+                        <span class="badge text-bg-light text-dark small mb-1">03 / Retro Lifestyle</span>
+                        <div class="fw-bold small">New Balance 530 White Silver</div>
+                      </div>
+                      <a href="#katalog" class="btn btn-stride-lime btn-sm rounded-pill px-3">Lihat</a>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#heroAutoCarousel" data-bs-slide="prev">
+                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#heroAutoCarousel" data-bs-slide="next">
+                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Next</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+  <div class="benefit-strip">
+    <div><i class="bi bi-grid"></i><span><strong>9 merek pilihan</strong><small>Beragam gaya dalam satu tempat</small></span></div>
+    <div><i class="bi bi-search"></i><span><strong>Belanja praktis</strong><small>Cari berdasarkan merek dan tipe</small></span></div>
+    <div><i class="bi bi-bag-check"></i><span><strong>Keranjang belanja</strong><small>Atur produk sebelum checkout</small></span></div>
+  </div>
+</section>
+<!-- Shop by Brand dengan Logo Brand -->
+  <section class="py-5" id="brands">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+          <span class="section-kicker">01 / Shop by brand</span>
+          <h2 class="fw-bold mb-1">Temukan merek favoritmu.</h2><p class="section-subtitle mb-0">Sembilan merek, beragam karakter dan gaya.</p>
+        </div>
+        <button type="button" class="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold" onclick="showAllBrands()">
+          Semua Merek <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+      </div>
+
+      <!-- 4-Kolom Brand Grid dengan SVG Logo -->
+      <div class="row g-3" id="brandCardsGrid"></div>
+    </div>
+  </section>
+
+  <section class="container pb-5" id="pilihan">
+  <div class="section-heading">
+    <span class="section-kicker">02 / Discover your style</span>
+    <h2>Sepatu untuk setiap momen.</h2>
+    <p class="section-subtitle">Dari jalan santai hingga latihan intensif.</p>
+  </div>
+  <div class="row g-3" id="styleCollections"></div>
+</section>
+<section class="container pb-5">
+  <div class="offer-panel">
+    <div><span class="section-kicker">STRIDE / Special offer</span><h2>Langkah lebih hemat.</h2><p class="mb-0">Gunakan kode STRIDE20 saat checkout untuk diskon 20%.</p></div>
+    <a class="btn btn-stride px-4 py-3" href="#katalog">Belanja sekarang <i class="bi bi-arrow-right ms-2"></i></a>
+  </div>
+</section>
+<!-- Katalog Sepatu Interaktif -->
+  <main class="py-5 border-top" id="katalog">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+        <div>
+          <span class="section-kicker">03 / Shop all</span>
+          <h2 class="fw-bold mb-1">Koleksi sepatu lengkap.</h2><p class="section-subtitle mb-0">Pilih sesuai kebutuhan dan gaya sehari-hari.</p>
+        </div>
+
+        <!-- Filter Segment: Semua / Men / Women / Kids -->
+        <ul class="nav nav-pills stride-pills gap-2" id="segmentFilters">
+          <li class="nav-item"><button class="nav-link rounded-pill px-3 py-1 active" data-segment="All">Semua</button></li>
+          <li class="nav-item"><button class="nav-link rounded-pill px-3 py-1" data-segment="Men">Men</button></li>
+          <li class="nav-item"><button class="nav-link rounded-pill px-3 py-1" data-segment="Women">Women</button></li>
+          <li class="nav-item"><button class="nav-link rounded-pill px-3 py-1" data-segment="Kids">Kids</button></li>
+        </ul>
+      </div>
+
+      <!-- Filter 12 Kategori Sepatu -->
+      <ul class="nav nav-pills stride-pills flex-nowrap overflow-auto gap-2 pb-2 mb-4 category-scroll" id="categoryFilters">
+        <li class="nav-item"><button class="nav-link rounded-pill text-nowrap px-3 py-1 active" data-category="All">Semua Kategori</button></li>
+        <li class="nav-item"><button class="nav-link rounded-pill text-nowrap px-3 py-1" data-category="Sneakers">Sneakers</button></li>
+        <li class="nav-item"><button class="nav-link rounded-pill text-nowrap px-3 py-1" data-category="Running">Running</button></li>
+        <li class="nav-item"><button class="nav-link rounded-pill text-nowrap px-3 py-1" data-category="Casual Shoes">Casual Shoes</button></li>
+        <li class="nav-item"><button class="nav-link rounded-pill text-nowrap px-3 py-1" data-category="Slip-On Shoes">Slip-On Shoes</button></li>
+        <li class="nav-item"><button class="nav-link rounded-pill text-nowrap px-3 py-1" data-category="Flatshoes">Flatshoes</button></li>
+        <li class="nav-item"><button class="nav-link rounded-pill text-nowrap px-3 py-1" data-category="Boots">Boots</button></li>
+        <li class="nav-item"><button class="nav-link rounded-pill text-nowrap px-3 py-1" data-category="Football Shoes">Football Shoes</button></li>
+        <li class="nav-item"><button class="nav-link rounded-pill text-nowrap px-3 py-1" data-category="Basketball Shoes">Basketball Shoes</button></li>
+        <li class="nav-item"><button class="nav-link rounded-pill text-nowrap px-3 py-1" data-category="Gym Shoes">Gym Shoes</button></li>
+        <li class="nav-item"><button class="nav-link rounded-pill text-nowrap px-3 py-1" data-category="Training Shoes">Training Shoes</button></li>
+        <li class="nav-item"><button class="nav-link rounded-pill text-nowrap px-3 py-1" data-category="Tennis Shoes">Tennis Shoes</button></li>
+        <li class="nav-item"><button class="nav-link rounded-pill text-nowrap px-3 py-1" data-category="Golf Shoes">Golf Shoes</button></li>
+      </ul>
+
+      <!-- Status Filter Aktif -->
+      <div class="d-flex justify-content-between align-items-center mb-3 small text-muted">
+        <span id="filterStatusText">Menampilkan semua produk</span>
+        <button type="button" class="btn btn-link btn-sm text-dark p-0 text-decoration-none fw-semibold" onclick="resetAllFilters()">Reset Filter</button>
+      </div>
+
+      <!-- Grid Produk 4 Kolom -->
+      <div class="row g-4" id="productList"></div>
+    </div>
+  </main>
+
+  <!-- Modal Detail Produk (Carousel Gambar & Video) -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 rounded-4 shadow">
+        <div class="modal-header">
+          <h6 class="modal-title fw-bold">Detail & Galeri Sepatu</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" id="modalBodyContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Peringatan Wajib Login saat Beli / Masuk Keranjang -->
+  <div class="modal fade" id="loginRequiredModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content border-0 rounded-4 shadow text-center p-4">
+        <div class="mb-3">
+          <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary" style="width: 56px; height: 56px;">
+            <i class="bi bi-lock-fill fs-4"></i>
+          </span>
+        </div>
+        <h6 class="fw-bold mb-1">Login Diperlukan</h6>
+        <p class="small text-muted mb-4">
+          Silakan masuk ke akun Stride terlebih dahulu untuk menambahkan sepatu ke keranjang atau melakukan pembelian.
+        </p>
+        <div class="d-grid gap-2">
+          <a href="login.html?next=keranjang.html" class="btn btn-stride rounded-pill py-2">Masuk Sekarang</a>
+          <a href="register.html?next=keranjang.html" class="btn btn-outline-secondary btn-sm rounded-pill py-2">Buat Akun Baru</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast align-items-center text-bg-dark border-0 rounded-3" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body small" id="toastMessage"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer (Nama Pengembang diletakkan paling bawah di dalam Footer) -->
+<footer class="text-secondary pt-5 pb-4" style="background-color: #0b132b;">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-50">
+        <div class="col-md-4">
+          <a href="index.html" class="d-inline-flex align-items-center gap-2 text-decoration-none text-white fw-bold fs-4 mb-3">
+            <i class="bi bi-lightning-charge-fill text-warning fs-4"></i>
+            <span>Stride</span>
+          </a>
+          <p class="small mb-0">
+            Marketplace sepatu multi-brand terkurasi untuk pria, wanita, dan anak-anak dengan pengalaman belanja cepat dan interaktif.
+          </p>
+        </div>
+        <div class="col-6 col-md-4">
+          <h6 class="text-white fw-bold text-uppercase mb-3">Navigasi</h6>
+          <ul class="list-unstyled small d-grid gap-1 mb-0">
+            <li><a href="index.html" class="text-secondary text-decoration-none">Beranda</a></li>
+            <li><a href="#brands" class="text-secondary text-decoration-none">Merek Sepatu</a></li>
+            <li><a href="#katalog" class="text-secondary text-decoration-none">Katalog Sepatu</a></li>
+            <li><a href="pesanan.html" onclick="return guardLoginLink(event, 'pesanan.html')" class="text-secondary text-decoration-none">Riwayat Pesanan</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h6 class="text-white fw-bold text-uppercase mb-3">9 Partner Brand</h6>
+          <p class="small mb-0">
+            Nike • Adidas • New Balance • Puma • Converse • Vans • Asics • Skechers • Reebok
+          </p>
+        </div>
+      </div>
+
+      <div class="developer-credit">
+        <h2>Tim Pengembang</h2>
+        <ul class="developer-list">
+          <li>Haifa Auliatul Pynkan</li>
+          <li>Rahma Dika Yhustira</li>
+          <li>Syahwa Rahma Andini</li>
+          <li>Jhon Paulus Damanik</li>
+        </ul>
+      </div>
+      <div class="footer-copyright">&copy; 2026 Stride Footwear. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
